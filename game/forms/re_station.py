@@ -8,6 +8,7 @@ from PyQt5.QtCore import Qt
 from queue import Queue
 import ctypes
 import logging
+import os
 
 from game.qt_components.api_package import (
     AbstractTrack,
@@ -35,8 +36,9 @@ from game.data_types.api_package import (
 from game.track_interlocking.api_package import AHR
 from utils.api_package import queue_handler
 
-myappid = f"Jakub.PyDopSim.beta"
-ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
+if os.name == "nt":
+    myappid = f"Jakub.PyDopSim.beta"
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
 
 
 class REStation(QMainWindow):
